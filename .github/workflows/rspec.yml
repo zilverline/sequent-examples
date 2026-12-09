@@ -18,7 +18,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:12
+        image: postgres:16
         env:
           POSTGRES_USER: sequent
           POSTGRES_PASSWORD: sequent
@@ -39,6 +39,12 @@ jobs:
         with:
           working-directory: ./building-a-web-application
           bundler-cache: true
+
+      - name: Create the building-a-web-application test database
+        working-directory: ./building-a-web-application
+        env:
+          SEQUENT_ENV: test
+        run: bundle exec rake sequent:db:migrate
 
       - name: Run building-a-web-application tests
         working-directory: ./building-a-web-application

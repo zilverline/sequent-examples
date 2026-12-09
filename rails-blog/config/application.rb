@@ -25,5 +25,14 @@ module Blog
     # config.eager_load_paths << Rails.root.join("extras")
     #
     config.middleware.use Sequent::Util::Web::ClearCache
+
+    # Sequent's event store uses stored procedures, which db/schema.rb cannot hold.
+    config.active_record.schema_format = :sql
+    # Dump every schema except the ones Sequent's projector replay creates and drops.
+    config.active_record.dump_schemas = nil
+    ActiveRecord::Tasks::DatabaseTasks.structure_dump_flags = %W[
+      --exclude-schema=#{Sequent.configuration.replay_schema_name}
+      --exclude-schema=#{Sequent.configuration.archive_schema_name}
+    ]
   end
 end

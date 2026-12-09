@@ -22,14 +22,17 @@ bundle install
 
 ## Initialize the app
 
+The app needs PostgreSQL 16.13 or later.
+
 ```bash
 rails db:create
-rails migrate_public_schema
-bundle exec rake sequent:db:create_event_store
-bundle exec rake sequent:db:create_view_schema
-bundle exec rake sequent:migrate:online
-bundle exec rake sequent:migrate:offline
+rails db:migrate
 rails s
 ```
+
+`db/migrate` holds the event store migrations of Sequent, copied with
+`bundle exec rake sequent:install:migrations`, next to the migrations of the app's own tables, so
+`rails db:migrate` creates the event store, the `view_schema` and the `articles` table. Run
+`sequent:install:migrations` again after upgrading Sequent.
 
 Open [http://localhost:3000/articles](http://localhost:3000/articles)

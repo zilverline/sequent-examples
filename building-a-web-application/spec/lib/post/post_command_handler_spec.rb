@@ -22,9 +22,9 @@ describe PostCommandHandler do
   it 'publishes a post' do
     given_events PostAdded.new(aggregate_id: aggregate_id, sequence_number: 1)
 
-    when_command PublishPost.new(aggregate_id: aggregate_id, publication_date: Date.current.to_s)
+    when_command PublishPost.new(aggregate_id: aggregate_id, publication_date: Date.current)
     then_events(
-      PostPublished.new(aggregate_id: aggregate_id, sequence_number: 1, publication_date: Date.current.to_s)
+      PostPublished.new(aggregate_id: aggregate_id, sequence_number: 1, publication_date: Date.current)
     )
   end
 end

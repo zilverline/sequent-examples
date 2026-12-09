@@ -1,6 +1,5 @@
 ENV['SEQUENT_ENV'] ||= 'development'
 
-require './app/database'
-Database.establish_connection
-
 require './app/web'
+
+ActiveRecord::Base.establish_connection(Sequent.env.to_sym)

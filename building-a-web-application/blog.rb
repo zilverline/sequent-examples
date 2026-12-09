@@ -7,6 +7,7 @@ require_relative 'lib/usernames'
 require_relative 'app/projectors/post_projector'
 require_relative 'app/projectors/author_projector'
 
+require_relative 'config/initializers/active_record'
 require_relative 'config/initializers/sequent'
 
 module Blog
