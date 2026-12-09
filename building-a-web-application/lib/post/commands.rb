@@ -4,7 +4,7 @@ class AddPost < Sequent::Command
 end
 
 class PublishPost < Sequent::Command
-  attrs publication_date: DateTime
+  attrs publication_date: Date
   validates_presence_of :publication_date
 end
 
