@@ -20,7 +20,7 @@ gem "jbuilder"
 # gem "redis", ">= 4.0.1"
 
 # CQRS & event sourcing framework for Ruby
-gem "sequent", github: "zilverline/sequent", branch: "improvement/coding-style-guide"
+gem "sequent", github: "zilverline/sequent", branch: "master"
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"

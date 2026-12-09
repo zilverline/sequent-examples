@@ -3,7 +3,7 @@ ruby file: ".ruby-version"
 
 gem 'rake'
 # let's use the latest and greatest
-gem 'sequent', github: 'zilverline/sequent', branch: 'improvement/coding-style-guide'
+gem 'sequent', github: 'zilverline/sequent', branch: 'master'
 
 gem 'sinatra'
 gem 'sinatra-flash'

@@ -1,11 +1,11 @@
 GIT
   remote: https://github.com/zilverline/sequent.git
-  revision: 64f27746405b91410c8d29bd6145eb57abf7a800
-  branch: improvement/coding-style-guide
+  revision: 29cc9c86c7487431f7faaac42149d44d103d1530
+  branch: master
   specs:
     sequent (8.2.0)
-      activemodel (>= 8.1.3)
-      activerecord (>= 8.1.3)
+      activemodel (>= 8.1.4)
+      activerecord (>= 8.1.4)
       bcrypt (~> 3.1)
       csv (~> 3.3)
       gli (~> 2.22)
