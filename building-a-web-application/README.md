@@ -14,15 +14,16 @@ bundle install
 
 ## Initialize the app
 
-To create the database and tables:
+The app needs PostgreSQL 16.13 or later. To create the database and its tables:
 
 ```
 cd building-a-web-application
-bundle exec rake sequent:db:create
-bundle exec rake sequent:db:create_view_schema
-bundle exec rake sequent:migrate:online
-bundle exec rake sequent:migrate:offline
+bundle exec rake sequent:db:migrate
 ```
+
+This runs the event store migrations of Sequent and the migrations of the app's tables in
+`db/migrate`. After upgrading Sequent, copy its new migrations with
+`bundle exec rake sequent:install:migrations` and run `sequent:db:migrate` again.
 
 ## Start the app
 
@@ -39,7 +40,7 @@ To create the test database:
 
 ```
 cd building-a-web-application
-SEQUENT_ENV=test bundle exec rake sequent:db:create
+SEQUENT_ENV=test bundle exec rake sequent:db:migrate
 ```
 
 And running the spec:

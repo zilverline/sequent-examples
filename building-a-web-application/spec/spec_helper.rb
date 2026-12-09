@@ -8,7 +8,7 @@ require 'database_cleaner'
 
 require_relative '../blog'
 
-Sequent::Test::DatabaseHelpers.maintain_test_database_schema(env: 'test')
+ActiveRecord::Base.establish_connection(:test)
 
 module DomainTests
   def self.included(base)
